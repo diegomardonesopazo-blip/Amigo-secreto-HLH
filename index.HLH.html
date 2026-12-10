@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amigo secreto Hospital Las Higueras ❤️🎄🎁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, familiar, festivo sin ruido.
+   IDEA: un sobre sellado con lacre, como los papelitos del sorteo de toda la vida.
+   PICTURE: el organizador es la herramienta misma; quien recibe ve un sobre grande que se abre.
+   COLOUR and TYPE: verde pino dominante, papel blanco, rojo lacre de acento, dorado en el sello. Fredoka + Nunito.
+   LAYOUT: una columna tranquila de 760px; banda verde arriba con pestañas; pasos numerados en tarjetas. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0e1d16);--ink:light-dark(#14231b,#eef4ef);--mut:light-dark(#56665c,#a8b9ae);
+ --pine:light-dark(#1d4a36,#14352a);--soft:light-dark(#eef4f0,#16291f);--card:light-dark(#ffffff,#132519);
+ --line:light-dark(#d5e0d9,#2a4537);--red:light-dark(#b3202a,#e05660);--redd:light-dark(#8f1820,#c0404a);
+ --gold:#d8a23a;--wa:light-dark(#178a4a,#2fb66b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+header{background:radial-gradient(120% 95% at 30% 0%,#2f7352 0%,#1f4f3a 50%,#1a4532 100%);color:#fff;padding:clamp(22px,4vw,40px) max(5vw,16px) 92px;position:relative;overflow:hidden}
+.forest{position:absolute;left:0;bottom:-1px;width:100%;height:110px;pointer-events:none}
+.forest .lz{animation:tw 2.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.santa{position:absolute;right:max(7vw,18px);bottom:4px;width:96px;height:auto;pointer-events:none;z-index:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.santa .brazo{transform-box:view-box;transform-origin:74px 68px;animation:saludo 1.6s ease-in-out infinite}
+@keyframes saludo{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+header .in{max-width:760px;margin:auto;position:relative;z-index:1}
+header h1{font-size:clamp(32px,6vw,48px);max-width:calc(100% - 120px)}
+.emo{white-space:nowrap}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{top:105%;transform:translateX(var(--dx))}}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr);gap:12px}
+.extra{margin:4px auto 0;max-width:420px}
+.cd{background:var(--pine);color:#fff;border-radius:16px;padding:18px 16px;margin:6px 0 14px}
+.cd .num{font:600 clamp(44px,12vw,64px)/1 Fredoka,Nunito,sans-serif;color:#f3d38a}
+.cd .lbl{font-weight:800;font-size:17px;margin-top:4px}.cd .sm{color:#d6e7dd;font-size:14px;margin-top:2px}
+.cal{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.firma{text-align:center;font:600 22px/1.3 Fredoka,Nunito,sans-serif;color:var(--red);padding:8px 16px 48px}
+header p#saludo{max-width:60ch;margin:12px 0 0;color:#f3d38a;font-weight:800;font-size:18px}
+header p#sub{margin-top:4px}
+@media(max-width:600px){header h1{max-width:none}}
+header p{margin:8px 0 8px;color:#d6e7dd;max-width:46ch}
+.garland{position:absolute;right:max(5vw,16px);top:0;width:min(260px,38vw);height:120px;pointer-events:none}
+.tabs{display:flex;gap:6px}
+.tabs button{font:700 16px Nunito,sans-serif;border:0;border-radius:12px 12px 0 0;padding:12px 18px;min-height:46px;cursor:pointer;background:rgba(255,255,255,.12);color:#fff}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{max-width:760px;margin:auto;padding:clamp(20px,4vw,40px) max(5vw,16px) 60px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px clamp(16px,3vw,26px);margin-bottom:18px}
+.step h2{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.n{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.hint{color:var(--mut);font-size:14px;margin:0 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr) 44px;gap:8px;margin-bottom:8px}
+input,select{font:16px Nunito,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label.f{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+button,.btn{font:700 15px Nunito,sans-serif;border-radius:10px;min-height:44px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:var(--soft);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.x{padding:0;width:44px;font-size:20px;color:var(--mut)}
+.go{background:var(--red);border-color:var(--red);color:#fff;font-size:18px;padding:14px 26px;width:100%;min-height:56px}
+.go:hover{background:var(--redd)}
+.wa{background:var(--wa);border-color:var(--wa);color:#fff}
+.btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border-radius:999px;padding:2px 4px 2px 14px;font-weight:700;font-size:14px}
+.chip button{min-height:34px;width:34px;padding:0;border:0;background:none;color:var(--mut);font-size:18px}
+.excl{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:center}
+.check{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600}
+.check input{width:22px;height:22px;min-height:0}
+.msg{border-radius:12px;padding:12px 14px;margin:12px 0;font-weight:600}
+.msg.err{background:light-dark(#fde8e9,#3a1518);color:light-dark(#8f1820,#ffb3b8)}
+.msg.ok{background:var(--soft)}
+.sample{font-size:13px;color:var(--mut);margin:6px 0 0}
+.res{list-style:none;padding:0;margin:14px 0 0}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.who{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px}
+.who small{font-weight:600;color:var(--mut);font-size:13px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.done .who small{color:var(--wa)}
+.seal{width:22px;height:22px;flex:none}
+.copybox{width:100%;min-height:150px;margin-top:8px;font:14px/1.4 ui-monospace,monospace}
+/* sobre */
+.stage{max-width:420px;margin:0 auto;text-align:center}
+.stage h2{font-size:clamp(30px,6vw,42px);margin-bottom:6px}
+.env{position:relative;width:min(380px,88vw);aspect-ratio:400/370;margin:10px auto 18px;cursor:pointer}
+.env svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.env .front{z-index:3}
+.env .flapo{opacity:0;transition:opacity .3s}
+.env .flapc,.env .lacre{transition:opacity .3s}
+.tag{position:absolute;left:8%;width:84%;top:44.6%;height:52.7%;z-index:2;background:#fff;color:#14231b;border:2px solid var(--gold);border-radius:12px;padding:14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:center;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tag .l{font-size:14px;color:#56665c;font-weight:700}
+.tag .big{font-size:clamp(28px,7vw,42px);color:#b3202a;margin:4px 0;overflow-wrap:anywhere}
+.tag .d{font-size:14px;color:#3d4a42}
+.env.open .flapc,.env.open .lacre{opacity:0}
+.env.open .flapo{opacity:1}
+.env.open .tag{transform:translateY(-86%)}
+.env.shown .tag{z-index:4;transform:translateY(-38%) scale(1.04)}
+.paste{display:flex;gap:8px;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.tag,.env *{transition:none!important}.snow{display:none}.forest .lz{animation:none}.santa .brazo{animation:none}}
+@media(max-width:600px){
+ .row{grid-template-columns:minmax(0,1fr) 44px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+ .row .tel,.row .mail{grid-column:1/2}.row .x{grid-row:1}
+ .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
+ .excl{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.excl .add{grid-column:1/-1}
+ .res li{grid-template-columns:minmax(0,1fr)}.acts{justify-content:flex-start}
+ .garland{display:none}
+ .santa{width:76px;right:10px}
+}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+ <div class="snow" id="snow" aria-hidden="true"></div>
+ <svg class="forest" id="forest" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+ <svg class="santa" viewBox="0 0 100 132" aria-hidden="true">
+  <path d="M4 124 Q0 102 12 95 L21 95 Q33 102 29 124 Z" fill="#8a5a2b"/><path d="M11 95 Q16 90 22 95" fill="none" stroke="#d8a23a" stroke-width="2.5"/>
+  <rect x="31" y="104" width="15" height="18" fill="#a81f25"/><rect x="54" y="104" width="15" height="18" fill="#a81f25"/>
+  <ellipse cx="36" cy="124" rx="12" ry="6" fill="#1d1d1d"/><ellipse cx="64" cy="124" rx="12" ry="6" fill="#1d1d1d"/>
+  <path d="M26 68 L15 94" stroke="#c62828" stroke-width="11" stroke-linecap="round"/><circle cx="15" cy="96" r="6" fill="#ffffff"/><circle cx="14" cy="100" r="5.5" fill="#2f7352"/>
+  <path d="M22 70 Q19 112 30 114 L70 114 Q81 112 78 70 Q72 57 50 57 Q28 57 22 70Z" fill="#c62828"/>
+  <rect x="46" y="60" width="8" height="50" fill="#ffffff"/>
+  <rect x="23" y="106" width="54" height="9" rx="4.5" fill="#ffffff"/>
+  <rect x="21" y="85" width="58" height="9" rx="2" fill="#1d1d1d"/><rect x="43" y="83" width="14" height="13" rx="2" fill="none" stroke="#d8a23a" stroke-width="3"/>
+  <g class="brazo"><path d="M74 68 L88 46" stroke="#c62828" stroke-width="11" stroke-linecap="round"/><circle cx="88" cy="47" r="6" fill="#ffffff"/><circle cx="91" cy="41" r="6" fill="#2f7352"/></g>
+  <circle cx="50" cy="40" r="15" fill="#f6c9a8"/>
+  <path d="M33 41 Q32 67 50 72 Q68 67 67 41 Q60 53 50 51 Q40 53 33 41Z" fill="#ffffff"/>
+  <ellipse cx="44.5" cy="47" rx="6.5" ry="3.6" fill="#f4f4f4"/><ellipse cx="55.5" cy="47" rx="6.5" ry="3.6" fill="#f4f4f4"/>
+  <circle cx="50" cy="44" r="3.2" fill="#e8897a"/>
+  <circle cx="44" cy="37" r="1.9" fill="#2b2b2b"/><circle cx="56" cy="37" r="1.9" fill="#2b2b2b"/>
+  <circle cx="39.5" cy="43" r="3" fill="#f19a8f" opacity=".6"/><circle cx="60.5" cy="43" r="3" fill="#f19a8f" opacity=".6"/>
+  <path d="M34 30 Q37 6 58 7 Q73 9 82 24 L77 28 Q68 19 66 30 Z" fill="#c62828"/>
+  <rect x="32" y="26" width="37" height="9" rx="4.5" fill="#ffffff"/><circle cx="81" cy="27" r="6" fill="#ffffff"/>
+ </svg>
+ <svg class="garland" viewBox="0 0 260 120" aria-hidden="true">
+  <path d="M0 8 Q130 52 260 8" fill="none" stroke="#9cc3ad" stroke-width="2"/>
+  <defs><g id="orn"><line x1="0" y1="0" x2="0" y2="22" stroke="#9cc3ad" stroke-width="1.5"/><rect x="-4" y="20" width="8" height="6" rx="1" fill="#d8a23a"/><circle cy="38" r="13" fill="currentColor"/><circle cx="-4" cy="33" r="4" fill="#fff" opacity=".45"/></g></defs>
+ </svg>
+ <div class="in">
+  <h1>Amigo secreto Hospital Las Higueras <span class="emo">❤️🎄🎁</span></h1>
+  <p id="saludo">¡Feliz Navidad! Muchos cariños para todo el equipo del Hospital Las Higueras ❤️</p>
+  <p id="sub">Cada persona recibe su propio sobre sellado y nadie más ve a quién le tocó.</p>
+ </div>
+</header>
+
+<main>
+ <section id="vOrg" hidden>
+  <div class="msg ok">Vista del organizador. Guarda esta dirección (termina en <b>#organizar</b>): los participantes solo verán la opción de abrir su sobre.</div>
+  <div class="step">
+   <h2><span class="n">1</span>Participantes</h2>
+   <p class="hint">Nombre, celular para WhatsApp (ej: +56 9 1234 5678) y correo. Basta con uno de los dos.</p>
+   <div id="gente"></div>
+   <button id="add">+ Agregar persona</button>
+  </div>
+
+  <div class="step">
+   <h2><span class="n">2</span>Reglas</h2>
+   <p class="hint">Personas que no pueden tocarse entre sí, por ejemplo parejas. Funciona en ambos sentidos.</p>
+   <div class="excl">
+    <select id="exA" aria-label="Persona A"></select><span aria-hidden="true">↔</span>
+    <select id="exB" aria-label="Persona B"></select><button id="exAdd" class="add">Agregar</button>
+   </div>
+   <div class="chips" id="chips"></div>
+   <label class="check"><input type="checkbox" id="mutuos"> Evitar que dos personas se regalen mutuamente</label>
+  </div>
+
+  <div class="step">
+   <h2><span class="n">3</span>Detalles y enlace</h2>
+   <div class="grid3">
+    <div><label class="f" for="monto">Presupuesto</label><input id="monto" placeholder="$15.000"></div>
+    <div><label class="f" for="dia">Fecha del intercambio</label><input id="dia" type="date"></div>
+    <div><label class="f" for="hora">Hora (opcional)</label><input id="hora" type="time"></div>
+   </div>
+   <label class="f" for="url" style="margin-top:14px">Enlace público de esta página</label>
+   <input id="url" inputmode="url" placeholder="https://tu-usuario.github.io/amigo-secreto/">
+   <p class="hint" style="margin-top:6px">Es la dirección donde publicaste esta página (por ejemplo en GitHub Pages). Si la abriste desde ahí, se completa sola. Con ella se arman los enlaces secretos.</p>
+  </div>
+
+  <div id="err" class="msg err" hidden></div>
+  <button id="sortear" class="go">Hacer el sorteo</button>
+
+  <div class="step" id="resBox" style="margin-top:22px" hidden>
+   <h2>Sobres listos para enviar</h2>
+   <p class="hint" id="resInfo"></p>
+   <div id="stale" class="msg err" hidden>Cambiaste participantes o reglas después del sorteo. Vuelve a sortear antes de enviar.</div>
+   <div id="noUrl" class="msg err" hidden>Pega el enlace público de esta página (paso 3) para habilitar el envío.</div>
+   <ul class="res" id="res"></ul>
+   <div id="copyWrap" hidden><p class="hint">Tu navegador no dejó copiar. Selecciona el texto y cópialo:</p><textarea id="copyBox" class="copybox" readonly></textarea></div>
+   <p class="hint" style="margin-top:14px">No abras tú los enlaces: abrirían el sobre. Los botones de correo dependen de que tengas una app de correo configurada; si no, usa Copiar.</p>
+   <button id="rehacer">Rehacer sorteo</button>
+   <div id="confirm" class="msg ok" hidden>Se perderá el sorteo actual y habrá que enviar todo de nuevo. <button id="siRe">Sí, rehacer</button> <button id="noRe">Cancelar</button></div>
+  </div>
+ </section>
+
+ <section id="vAbr" hidden>
+  <div class="stage" id="sobre" hidden>
+   <h2 id="hola"></h2>
+   <p class="hint" id="instr">Toca el sobre para abrirlo. Hazlo cuando nadie esté mirando.</p>
+   <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir el sobre">
+    <svg viewBox="0 -90 400 370" aria-hidden="true">
+     <rect x="0" y="60" width="400" height="220" rx="10" fill="#7f141b"/>
+     <path class="flapo" d="M0 62 L200 -72 L400 62 Z" fill="#c42a34"/>
+    </svg>
+    <div class="tag"><div class="l">Tu amigo secreto es</div><div class="big" id="nom"></div><div class="d" id="det"></div></div>
+    <svg class="front" viewBox="0 -90 400 370" aria-hidden="true">
+     <path d="M0 62 L200 192 L400 62 L400 270 Q400 280 390 280 L10 280 Q0 280 0 270 Z" fill="#b3202a"/>
+     <path d="M0 280 L170 172 M400 280 L230 172" stroke="#8f1820" stroke-width="2"/>
+     <path class="flapc" d="M0 62 Q0 60 10 60 L390 60 Q400 60 400 62 L200 205 Z" fill="#c42a34"/>
+     <g class="lacre"><circle cx="200" cy="200" r="30" fill="#d8a23a"/><circle cx="200" cy="200" r="22" fill="none" stroke="#b9842a" stroke-width="2"/>
+      <path d="M200 184 l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5-9.4-5-9.4 5 1.8-10.5-7.7-7.5 10.6-1.5z" fill="#fff8e6"/></g>
+    </svg>
+   </div>
+   <button id="abrir" class="go" style="max-width:320px">Abrir el sobre</button>
+   <div class="extra" id="extra" hidden>
+    <div class="cd" id="cd"><div class="num" id="cdN"></div><div class="lbl" id="cdL"></div><div class="sm" id="cdS"></div></div>
+    <div class="cal" id="cal"><a class="btn" id="gcal" target="_blank" rel="noopener">Agregar a Google Calendar</a><a class="btn" id="ical" download="amigo-secreto-hospital-las-higueras.ics">Agregar a iPhone / Outlook</a></div>
+   </div>
+   <p class="hint" style="margin-top:14px">Guarda el secreto hasta el día del intercambio.</p>
+  </div>
+
+  <div class="step" id="pegar">
+   <h2>Abrir mi sobre</h2>
+   <p class="hint">Pega aquí el enlace completo o el código que te llegó por WhatsApp.</p>
+   <form class="paste" id="pForm"><input id="pIn" placeholder="s1a4f0d4…" aria-label="Código"><button class="wa" type="submit">Abrir</button></form>
+   <div id="pErr" class="msg err" hidden>Ese código no es válido. Revisa que lo copiaste completo.</div>
+  </div>
+ </section>
+</main>
+<footer class="firma">Con cariño y amor, Diego 🎅</footer>
+
+<script>
+{
+const K=new TextEncoder().encode('amigo-secreto-familiar');
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let h='s';b.forEach((x,i)=>{h+=(x^K[i%K.length]).toString(16).padStart(2,'0')});return h};
+const dec=t=>{const m=String(t).match(/s([0-9a-f]{8,})/i);if(!m||m[1].length%2)return null;
+ try{const b=new Uint8Array(m[1].length/2);for(let i=0;i<b.length;i++)b[i]=parseInt(m[1].substr(i*2,2),16)^K[i%K.length];
+ const o=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(b));return o&&o.d&&o.p?o:null}catch(e){return null}};
+const $=s=>document.getElementById(s);
+const fmtFecha=(d,h)=>{if(!d)return'';const t=new Date(d+'T12:00');if(isNaN(t))return'';
+ const x=t.toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});return x+(h?`, ${h} hrs`:'')};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+
+const ejemplo=()=>{const g=[['',''],['',''],['','']]
+ .map(([n,t])=>({id:uid(),nombre:n,tel:t,correo:''}));
+ return {gente:g,excl:[],mutuos:true,monto:'$15.000',dia:'2026-12-24',hora:'',url:'',sorteo:null}};
+let st;try{st=JSON.parse(localStorage.getItem('amigoSecretoHLH'))}catch(e){}
+if(!st||!Array.isArray(st.gente))st=ejemplo();
+if(!st.dia)st.dia='2026-12-24';if(st.hora===undefined)st.hora='';
+const save=()=>{try{localStorage.setItem('amigoSecretoHLH',JSON.stringify(st))}catch(e){}};
+
+/* ---------- organizador ---------- */
+function renderGente(){
+ $('gente').innerHTML=st.gente.map(p=>`<div class="row" data-id="${p.id}">
+  <input data-k="nombre" value="${esc(p.nombre)}" placeholder="Nombre" aria-label="Nombre">
+  <input class="tel" data-k="tel" value="${esc(p.tel)}" placeholder="Celular" inputmode="tel" aria-label="Celular de ${esc(p.nombre)}">
+  <input class="mail" data-k="correo" value="${esc(p.correo)}" placeholder="Correo (opcional)" inputmode="email" aria-label="Correo de ${esc(p.nombre)}">
+  <button class="x" data-del="${p.id}" aria-label="Quitar a ${esc(p.nombre)}">×</button></div>`).join('');
+ renderExcl();
+}
+const nombreDe=id=>(st.gente.find(p=>p.id===id)||{}).nombre||'';
+function renderExcl(){
+ const ex=id=>st.gente.some(p=>p.id===id);st.excl=st.excl.filter(([a,b])=>ex(a)&&ex(b));
+ const opts=st.gente.filter(p=>p.nombre.trim()).map(p=>`<option value="${p.id}">${esc(p.nombre)}</option>`).join('');
+ const a=$('exA').value,b=$('exB').value;$('exA').innerHTML=opts;$('exB').innerHTML=opts;
+ if(a)$('exA').value=a;if(b)$('exB').value=b;else if($('exB').options[1])$('exB').selectedIndex=1;
+ $('chips').innerHTML=st.excl.map(([x,y],i)=>`<span class="chip">${esc(nombreDe(x))} ↔ ${esc(nombreDe(y))}<button data-ex="${i}" aria-label="Quitar regla">×</button></span>`).join('');
+}
+function marcarCambio(){if(st.sorteo){st.sorteo.stale=true;renderSorteo()}save()}
+
+$('gente').addEventListener('input',e=>{const r=e.target.closest('.row');if(!r)return;
+ const p=st.gente.find(x=>x.id===r.dataset.id);p[e.target.dataset.k]=e.target.value;
+ if(e.target.dataset.k==='nombre'){renderExcl();marcarCambio()}else{save();if(st.sorteo)renderSorteo()}});
+$('gente').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;st.gente=st.gente.filter(p=>p.id!==id);renderGente();marcarCambio()});
+$('add').onclick=()=>{st.gente.push({id:uid(),nombre:'',tel:'',correo:''});renderGente();marcarCambio();
+ const rows=$('gente').querySelectorAll('.row');rows[rows.length-1].querySelector('input').focus()};
+$('exAdd').onclick=()=>{const a=$('exA').value,b=$('exB').value;if(!a||!b||a===b)return;
+ if(!st.excl.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a)))st.excl.push([a,b]);renderExcl();marcarCambio()};
+$('chips').addEventListener('click',e=>{const i=e.target.dataset.ex;if(i===undefined)return;st.excl.splice(+i,1);renderExcl();marcarCambio()});
+$('mutuos').onchange=e=>{st.mutuos=e.target.checked;marcarCambio()};
+for(const k of['monto','dia','hora','url'])$(k).addEventListener('input',e=>{st[k]=e.target.value.trim();save();if(st.sorteo){if(k!=='url')st.sorteo.stale=true;renderSorteo()}});
+
+function sortear(){
+ const err=m=>{$('err').textContent=m;$('err').hidden=false};$('err').hidden=true;
+ const g=st.gente.map(p=>({...p,nombre:p.nombre.trim()})).filter(p=>p.nombre);
+ if(g.length<3)return err('Se necesitan al menos 3 participantes.');
+ const ns=g.map(p=>p.nombre.toLowerCase());const rep=ns.find((n,i)=>ns.indexOf(n)!==i);
+ if(rep)return err(`Hay un nombre repetido (${rep}). Usa nombres distintos, por ejemplo con inicial del apellido.`);
+ const ex=new Set(st.excl.flatMap(([a,b])=>[a+'|'+b,b+'|'+a]));
+ for(let t=0;t<50000;t++){
+  const r=g.slice();for(let i=r.length-1;i>0;i--){const j=rnd(i+1);[r[i],r[j]]=[r[j],r[i]]}
+  const par=new Map(g.map((p,i)=>[p.id,r[i].id]));
+  let ok=g.every((p,i)=>p.id!==r[i].id&&!ex.has(p.id+'|'+r[i].id));
+  if(ok&&st.mutuos&&g.length>2)ok=g.every(p=>par.get(par.get(p.id))!==p.id);
+  if(ok){const pick=(o)=>{const x={d:o.nombre,p:r[g.indexOf(o)].nombre};if(st.monto)x.m=st.monto;if(st.dia){x.f=fmtFecha(st.dia,st.hora);x.i=st.dia;if(st.hora)x.h=st.hora}return x};
+   st.sorteo={hora:new Date().toLocaleString('es-CL',{dateStyle:'medium',timeStyle:'short'}),stale:false,
+    items:g.map(p=>({id:p.id,nombre:p.nombre,codigo:enc(pick(p)),enviado:false}))};
+   save();renderSorteo();$('resBox').scrollIntoView({behavior:'smooth',block:'start'});return}
+ }
+ err('No se puede sortear con esas reglas. Quita alguna exclusión o desmarca "Evitar que dos personas se regalen mutuamente".');
+}
+$('sortear').onclick=()=>{if(st.sorteo&&!st.sorteo.stale){$('confirm').hidden=false;$('resBox').scrollIntoView({behavior:'smooth'});return}sortear()};
+$('rehacer').onclick=()=>{$('confirm').hidden=false};
+$('noRe').onclick=()=>{$('confirm').hidden=true};
+$('siRe').onclick=()=>{$('confirm').hidden=true;st.sorteo=null;sortear()};
+
+const base=()=>(st.url||'').split('#')[0].trim();
+const urlOk=()=>/^https?:\/\/\S+$/i.test(base());
+const telWa=t=>{let d=String(t||'').replace(/\D/g,'');if(d.length===9&&d[0]==='9')d='56'+d;return d};
+function mensaje(it){
+ const det=[st.monto&&`Presupuesto: ${st.monto}`,st.dia&&`Intercambio: ${fmtFecha(st.dia,st.hora)}`].filter(Boolean).join('\n');
+ return `¡Hola ${it.nombre}! 🎁 Ya hicimos el sorteo del amigo secreto del Hospital Las Higueras.\n\nAbre tu sobre aquí (solo tú lo verás):\n${base()}#${it.codigo}\n\n${det?det+'\n\n':''}Si el enlace no te muestra el sobre, entra a ${base()} y pega este código:\n${it.codigo}`;
+}
+const sello='<svg class="seal" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#d8a23a"/><path d="M11 5.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fff8e6"/></svg>';
+function renderSorteo(){
+ const s=st.sorteo;$('resBox').hidden=!s;if(!s)return;
+ $('resInfo').textContent=`Sorteo hecho el ${s.hora} · ${s.items.length} sobres sellados: aquí solo ves quién recibe cada sobre, no su contenido.`;
+ $('stale').hidden=!s.stale;$('noUrl').hidden=urlOk();
+ const off=!urlOk()||s.stale;
+ $('res').innerHTML=s.items.map((it,i)=>{const p=st.gente.find(x=>x.id===it.id)||{};const m=encodeURIComponent(mensaje(it));
+  const wa=`https://wa.me/${telWa(p.tel)}?text=${m}`;
+  const mail=p.correo?`<a class="btn" data-i="${i}" ${off?'aria-disabled="true"':''} href="mailto:${esc(p.correo)}?subject=${encodeURIComponent('🎁 Tu amigo secreto · Hospital Las Higueras')}&body=${m}">Correo</a>`:'';
+  return `<li class="${it.enviado?'done':''}"><div class="who">${sello}<span>${esc(it.nombre)}<br><small>${it.enviado?'Enviado':'Sobre sellado'}${p.correo?' · '+esc(p.correo):''}</small></span></div>
+   <div class="acts"><a class="btn wa" data-i="${i}" ${off?'aria-disabled="true"':''} href="${esc(wa)}" target="_blank" rel="noopener">WhatsApp</a>${mail}
+   <button data-copy="${i}" ${off?'disabled':''}>Copiar</button></div></li>`}).join('');
+}
+$('res').addEventListener('click',async e=>{const a=e.target.closest('[data-i],[data-copy]');if(!a)return;
+ const i=+(a.dataset.i??a.dataset.copy);const it=st.sorteo.items[i];
+ if(a.dataset.copy!==undefined){const txt=mensaje(it);
+  try{await navigator.clipboard.writeText(txt);a.textContent='Copiado';setTimeout(()=>{a.textContent='Copiar'},1600);$('copyWrap').hidden=true}
+  catch(er){$('copyWrap').hidden=false;$('copyBox').value=txt;$('copyBox').select()}}
+ it.enviado=true;save();setTimeout(renderSorteo,a.dataset.copy!==undefined?1700:300)});
+
+/* ---------- abrir sobre ---------- */
+function mostrarSobre(o){
+ $('sobre').hidden=false;$('pegar').hidden=!!o;$('env').classList.remove('open','shown');
+ $('hola').textContent=`Hola, ${o.d}`;$('nom').textContent=o.p;
+ $('det').textContent=[o.m&&`Presupuesto: ${o.m}`,o.f&&`Intercambio: ${o.f}`].filter(Boolean).join(' · ');
+ $('abrir').hidden=false;$('extra').hidden=true;cur=o;$('instr').textContent='Toca el sobre para abrirlo. Hazlo cuando nadie esté mirando.';
+}
+let cur=null,timer=null;
+const pad=n=>String(n).padStart(2,'0');
+function cuenta(){const o=cur;if(!o||!o.i){$('cd').hidden=true;return}$('cd').hidden=false;
+ const now=new Date(),hoy=new Date(now.getFullYear(),now.getMonth(),now.getDate()),dia=new Date(o.i+'T00:00');
+ const dd=Math.round((dia-hoy)/864e5);let n='',l='',sm=o.f||'';
+ if(dd<0){n='🎉';l='El intercambio ya fue'}
+ else if(dd===0){n='¡Hoy!';l='Es el día del intercambio';if(o.h){const ms=new Date(o.i+'T'+o.h)-now;if(ms>0)sm=`Faltan ${Math.floor(ms/36e5)} h y ${Math.floor(ms%36e5/6e4)} min · ${o.h} hrs`}}
+ else{n=dd;l=dd===1?'día para el intercambio':'días para el intercambio';
+  if(o.h){const ms=new Date(o.i+'T'+o.h)-now;sm=`${Math.floor(ms/864e5)} días, ${Math.floor(ms%864e5/36e5)} h y ${Math.floor(ms%36e5/6e4)} min · ${o.f}`}}
+ $('cdN').textContent=n;$('cdL').textContent=l;$('cdS').textContent=sm}
+function calendario(){const o=cur;if(!o||!o.i){$('cal').hidden=true;return}$('cal').hidden=false;
+ const ymd=o.i.replace(/-/g,''),tit='Amigo secreto Hospital Las Higueras 🎁';
+ const det=`¡No olvides el regalo para tu amigo secreto!${o.m?' Presupuesto: '+o.m+'.':''}`;
+ let g,ds,de;
+ if(o.h){const a=new Date(o.i+'T'+o.h),b=new Date(a.getTime()+3*36e5);
+  const f=t=>`${t.getFullYear()}${pad(t.getMonth()+1)}${pad(t.getDate())}T${pad(t.getHours())}${pad(t.getMinutes())}00`;
+  g=`${f(a)}/${f(b)}`;ds=`DTSTART;TZID=America/Santiago:${f(a)}`;de=`DTEND;TZID=America/Santiago:${f(b)}`}
+ else{const b=new Date(o.i+'T12:00');b.setDate(b.getDate()+1);const e2=`${b.getFullYear()}${pad(b.getMonth()+1)}${pad(b.getDate())}`;
+  g=`${ymd}/${e2}`;ds=`DTSTART;VALUE=DATE:${ymd}`;de=`DTEND;VALUE=DATE:${e2}`}
+ $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(tit)+'&dates='+g+'&details='+encodeURIComponent(det)+'&ctz=America/Santiago';
+ const now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Hospital Las Higueras//Amigo secreto//ES','BEGIN:VEVENT','UID:amigo-secreto-'+ymd+'@hospital-las-higueras','DTSTAMP:'+now,ds,de,
+  'SUMMARY:'+tit,'DESCRIPTION:'+det.replace(/[,;]/g,m=>'\\'+m),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Mañana es el amigo secreto: ¡lleva el regalo!','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ try{$('ical').href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}))}catch(e){$('ical').hidden=true}}
+function extras(){$('extra').hidden=false;cuenta();calendario();clearInterval(timer);timer=setInterval(cuenta,30000)}
+function abrir(){const e=$('env');if(e.classList.contains('open'))return;e.classList.add('open');$('abrir').hidden=true;
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(()=>{e.classList.add('shown');$('instr').textContent='¡Ya sabes a quién regalarle!';extras()},rm?0:750)}
+$('env').onclick=abrir;$('env').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir()}};$('abrir').onclick=abrir;
+$('pForm').addEventListener('submit',e=>{e.preventDefault();const o=dec($('pIn').value);$('pErr').hidden=!!o;if(o){mostrarSobre(o);$('pegar').hidden=true}});
+
+function vista(v){const org=v==='org';$('vOrg').hidden=!org;$('vAbr').hidden=org;
+ $('sub').textContent=org?'Organiza el sorteo: cada persona recibe su propio sobre sellado y nadie más ve a quién le tocó, ni siquiera tú.':'Abre el enlace que te llegó por WhatsApp para ver tu sobre. Solo tú puedes verlo.'}
+function ruta(){const h=decodeURIComponent(location.hash.slice(1));const o=/^s[0-9a-f]+$/i.test(h)?dec(h):null;
+ if(h==='organizar'){vista('org');return}
+ vista('abr');$('sobre').hidden=true;$('pegar').hidden=false;$('pErr').hidden=true;
+ if(o)mostrarSobre(o);else if(/^s[0-9a-f]+$/i.test(h))$('pErr').hidden=false}
+addEventListener('hashchange',ruta);
+
+/* ---------- inicio ---------- */
+let top=true;try{top=window.top===window.self}catch(e){top=false}
+if(!st.url&&top&&/^https?:$/.test(location.protocol))st.url=location.origin+location.pathname;
+$('monto').value=st.monto||'';$('dia').value=st.dia||'';$('hora').value=st.hora||'';$('url').value=st.url||'';$('mutuos').checked=!!st.mutuos;
+document.querySelector('.garland').insertAdjacentHTML('beforeend',[[40,24,'#e05660'],[100,40,'#d8a23a'],[160,40,'#ffffff'],[220,24,'#e05660']]
+ .map(([x,y,c])=>`<use href="#orn" x="${x}" y="${y}" style="color:${c}"/>`).join(''));
+$('snow').innerHTML=Array.from({length:42},()=>{const z=2+Math.random()*5;
+ return `<i style="left:${(Math.random()*100).toFixed(1)}%;width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;opacity:${(.35+Math.random()*.55).toFixed(2)};--dx:${(Math.random()*60-30).toFixed(0)}px;animation-duration:${(7+Math.random()*9).toFixed(1)}s;animation-delay:-${(Math.random()*16).toFixed(1)}s"></i>`}).join('');
+{let sd=7;const r=()=>(sd=(sd*9301+49297)%233280)/233280;
+ const tree=(x,b,h,c,luces)=>{const w=h*.62;let d='',z='';
+  for(let k=0;k<3;k++){const t=b-h+k*h*.27,bt=t+h*.42,hw=w*(.26+.2*k);d+=`M${x} ${t}L${x+hw} ${bt}L${x-hw} ${bt}Z`;
+   if(luces)for(let j=0;j<2;j++){const lx=x+(r()-.5)*hw*1.2,ly=bt-2-r()*h*.08;z+=`<circle class="lz" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="2.2" fill="${['#ff6b6b','#f3d38a','#ffffff'][Math.floor(r()*3)]}" style="animation-delay:-${(r()*2.4).toFixed(1)}s"/>`}}
+  const cap=`M${x} ${b-h}L${x+w*.13} ${b-h+h*.12}L${x-w*.13} ${b-h+h*.12}Z`;
+  return `<path d="${d}" fill="${c}"/><path d="${cap}" fill="#ffffff" opacity=".9"/>${z}`};
+ let g='';for(let x=10;x<1200;x+=38+r()*26)g+=tree(x,96,34+r()*26,'#2a5e45',false);
+ for(let x=40;x<1200;x+=70+r()*50){const big=Math.abs(x-600)<40;g+=tree(x,108,(big?92:52+r()*30),'#0a2117',true);
+  if(big)g+=`<path d="M${x} ${108-92-9}l3 6.4 7 .9-5.1 4.9 1.2 7-6.1-3.3-6.1 3.3 1.2-7-5.1-4.9 7-.9z" fill="#f3d38a"/>`}
+ g+='<path d="M0 98Q150 86 300 96T600 94T900 97T1200 92V110H0Z" style="fill:var(--bg)"/>';
+ $('forest').innerHTML=g}
+renderGente();renderSorteo();ruta();
+}
+</script>
+</body>
+</html>
